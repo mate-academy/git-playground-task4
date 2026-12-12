@@ -33,3 +33,6 @@ Goal: open the `review-me` pull request, have Claude review it, and judge whethe
 5. **Write your note.** Write one line in the PR description saying whether Claude caught the bug. Do not put it in a comment: the AI mentor reads only the description.
 6. **Resolve.** Resolve the conflict with main and push.
 7. **Open** the pull request against the main repository, not your fork.
+
+### Bug verification
+Claude caught the planted bug: in `lib/store.js`, `edit()` doesn't check whether `data.notes.find(...)` actually found a note before writing `note.text = text`, so calling `notes edit` with an unknown or invalid id throws an unhandled TypeError instead of failing gracefully like `remove()` does.
