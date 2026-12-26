@@ -31,6 +31,13 @@ test("edit returns false when the note does not exist", () => {
   assert.strictEqual(edit(-1, "new text"), false);
 });
 
+test("add without text shows the usage", () => {
+  const cli = path.join(__dirname, "..", "notes.js");
+  const result = spawnSync(process.execPath, [cli, "add"], { encoding: "utf8" });
+  assert.strictEqual(result.status, 0);
+  assert.match(result.stdout, /^Usage: notes add/);
+});
+
 test("edit without new text shows the usage instead of blanking the note", () => {
   const cli = path.join(__dirname, "..", "notes.js");
   const result = spawnSync(process.execPath, [cli, "edit", "-1"], { encoding: "utf8" });

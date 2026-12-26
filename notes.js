@@ -8,7 +8,7 @@ function main() {
   switch (command) {
     case "add": {
       const text = rest.join(" ").trim();
-      if (!Number.isInteger(id) || !text) {
+      if (!text) {
         console.log("Usage: notes add <your note>");
         return;
       }
