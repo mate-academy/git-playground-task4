@@ -59,6 +59,14 @@ test("edit reports a missing note and changes nothing", (t) => {
   assert.strictEqual(run("list"), "#1  buy milk");
 });
 
+test("edit rejects a malformed ID and changes nothing", (t) => {
+  const run = appWithOneNote(t);
+  for (const id of ["abc", "0", "-1", "1.5", "0x1"]) {
+    assert.strictEqual(run("edit", id, "hello"), "Usage: notes edit <id> <text>");
+  }
+  assert.strictEqual(run("list"), "#1  buy milk");
+});
+
 test("edit without text keeps the note", (t) => {
   const run = appWithOneNote(t);
   assert.strictEqual(run("edit", "1"), "Usage: notes edit <id> <text>");

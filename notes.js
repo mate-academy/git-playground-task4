@@ -42,7 +42,8 @@ function main() {
     case "edit": {
       const id = Number(rest[0]);
       const text = rest.slice(1).join(" ").trim();
-      if (!text) {
+      // Digits only, not starting with 0: rejects "abc", "-1", "1.5" and "0x1".
+      if (!/^[1-9]\d*$/.test(rest[0]) || !text) {
         console.log("Usage: notes edit <id> <text>");
         return;
       }
